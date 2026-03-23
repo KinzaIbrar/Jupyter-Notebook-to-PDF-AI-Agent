@@ -1,0 +1,42 @@
+<html>
+<head>
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+
+.code {
+    background: #f5f5f5;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.output {
+    border-left: 4px solid green;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+pre {
+    white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Notebook Report</h1>
+
+{% for cell in cells %}
+    {% if cell.type == "markdown" %}
+        <div>{{ cell.html | safe }}</div>
+
+    {% elif cell.type == "code" %}
+        <div class="code">{{ cell.code | safe }}</div>
+        <div class="output">{{ cell.output | safe }}</div>
+    {% endif %}
+{% endfor %}
+
+</body>
+</html>
